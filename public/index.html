@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Computadoras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2 id="bienvenida">Bienvenido</h2>
+  <button id="logout">Cerrar sesión</button>
+
+  <form id="formulario">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="text" id="marca" placeholder="Marca" required>
+    <input type="number" id="almacenamiento" placeholder="Almacenamiento (GB)" required>
+    <input type="number" id="ram" placeholder="RAM (GB)" required>
+    <input type="text" id="descripcion" placeholder="Descripción" required>
+    <select id="estado">
+      <option value="Disponible">Disponible</option>
+      <option value="En uso">En uso</option>
+      <option value="Reparación">Reparación</option>
+    </select>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Marca</th>
+        <th>Almacenamiento</th>
+        <th>RAM</th>
+        <th>Descripción</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-body"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Login</h2>
+  <form id="login-form">
+    <input type="text" id="usuario" placeholder="Usuario" required>
+    <input type="password" id="clave" placeholder="Contraseña" required>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <script>
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const usuario = document.getElementById('usuario').value.trim();
+    const clave = document.getElementById('clave').value.trim();
+
+    if (!usuario || !clave) {
+      alert('⚠️ Debes completar todos los campos');
+      return;
+    }
+
+    try {
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usuario, clave })
+      });
+
+      if (res.status === 200) {
+        const resultado = await res.json();
+        if (resultado.acceso) {
+          window.location.href = '/dashboard';
+        } else {
+          alert('❌ Usuario o contraseña incorrectos');
+        }
+      } else {
+        alert('❌ Error en el servidor');
+      }
+    } catch (err) {
+      console.error('❌ Error de conexión:', err);
+      alert('❌ No se pudo conectar con el servidor');
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
